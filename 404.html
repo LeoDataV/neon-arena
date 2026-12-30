@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="NEON ARENA — 霓虹竞技场：双摇杆矢量射击，零外部素材，程序化视觉与音效，可离线游玩。" />
+  <meta name="app-version" content="0.2.0" />
+  <meta name="app-build" content="0.2.0-898b4d13" />
+
+  <!-- PWA 可安装：manifest / 桌面图标 / 全屏 -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="NEON ARENA" />
+
+  <!-- iOS 专属：主屏 App 能力 / 状态栏 / 图标 / 启动图（极简色块） -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEON ARENA" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./icons/splash-1170x2532.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 844px) and (device-height: 390px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="./icons/splash-2532x1170.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./icons/splash-1290x2796.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 932px) and (device-height: 430px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="./icons/splash-2796x1290.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./icons/splash-2048x2732.png" />
+  <link rel="apple-touch-startup-image" media="(device-width: 1366px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="./icons/splash-2732x2048.png" />
+
+  <title>NEON ARENA</title>
+  <link rel="stylesheet" href="./pwa.css" />
+
+  <!-- 启动屏关键 CSS 内联：不依赖任何外部资源，首帧立即绘制（避免白屏） -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #05070D; overflow: hidden; }
+    #boot {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: radial-gradient(ellipse at 50% 45%, #0a1322 0%, #05070D 68%);
+      color: #eaffff; font-family: "Avenir Next", Futura, "Segoe UI", system-ui, sans-serif;
+      transition: opacity .32s ease, visibility .32s ease;
+    }
+    #boot.boot-done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .boot-tri {
+      width: 62px; height: 62px;
+      filter: drop-shadow(0 0 8px rgba(0,229,255,.95)) drop-shadow(0 0 22px rgba(0,229,255,.45));
+      animation: boot-float 2.2s ease-in-out infinite;
+    }
+    .boot-title {
+      font-size: 21px; font-weight: 900; letter-spacing: .34em; padding-left: .34em;
+      text-shadow: 0 0 16px rgba(0,229,255,.85), 2px 0 18px rgba(255,45,149,.45), -2px 0 18px rgba(124,77,255,.45);
+    }
+    .boot-bar { width: min(190px, 44vw); height: 2px; border-radius: 2px; background: rgba(0,229,255,.16); overflow: hidden; }
+    .boot-bar > span {
+      display: block; height: 100%; width: 6%;
+      background: linear-gradient(90deg, #00E5FF, #FF2D95);
+      box-shadow: 0 0 10px rgba(0,229,255,.8);
+      animation: boot-fill 2.6s cubic-bezier(.15,.7,.25,1) forwards;
+    }
+    #boot.boot-done .boot-bar > span { width: 100% !important; animation: none; }
+    .boot-step { min-height: 14px; font-size: 11px; letter-spacing: .18em; color: #5f7597; }
+    @keyframes boot-fill { from { width: 6%; } to { width: 88%; } }
+    @keyframes boot-float { 0%, 100% { transform: translateY(0); opacity: .92; } 50% { transform: translateY(-4px); opacity: 1; } }
+  </style>
+  <script type="module" crossorigin src="./assets/index-CHLCSFzt.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pixi-DKUk2_dn.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BqhRi_5p.css">
+</head>
+<body>
+  <!-- 极简启动屏：渐进式文案 + 进度条，游戏就绪后由 src/pwa/register.ts 淡出 -->
+  <div id="boot" role="status" aria-live="polite">
+    <svg class="boot-tri" viewBox="0 0 96 96" aria-hidden="true">
+      <polygon points="78,48 16,19 28,48 16,77" fill="#EAFFFF" />
+      <polygon points="78,48 16,19 28,48 16,77" fill="none" stroke="#00E5FF" stroke-width="2" opacity=".55" />
+      <polygon points="69,61 76,68 69,75 62,68" fill="#FF2D95" />
+      <polygon points="16,62 24,57 32,62 32,72 24,77 16,72" fill="#FFB300" />
+    </svg>
+    <div class="boot-title">NEON&nbsp;ARENA</div>
+    <div class="boot-bar"><span></span></div>
+    <div class="boot-step" id="boot-step">正在启动…</div>
+  </div>
+
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div id="ui"></div>
+  </div>
+</body>
+</html>
